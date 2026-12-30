@@ -17,7 +17,7 @@ globalThis.window = {
 }
 await import('../lib/client.js')
 
-assert.equal(entry.id, 'dsh-subagent-model-badge')
+assert.equal(entry.id, 'dsh-subagent-model-info')
 
 let activeMount = null
 
@@ -769,4 +769,3 @@ test('registered hover detail falls back to its mounted row history', async () =
     else globalThis.fetch = previousFetch
   }
 })
-

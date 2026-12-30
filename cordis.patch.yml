@@ -1,6 +1,6 @@
 - insert:
     - id: subagent-model-visibility
-      name: dsh-subagent-model-badge
+      name: dsh-subagent-model-info
       config:
         retentionMs: 86400000
         maxEntries: 1000

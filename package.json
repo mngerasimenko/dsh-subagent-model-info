@@ -1,6 +1,6 @@
 {
-  "name": "dsh-subagent-model-badge",
-  "version": "0.2.1",
+  "name": "dsh-subagent-model-info",
+  "version": "0.2.2",
   "type": "module",
   "description": "Show the provider and model of each DeepSeek Harness subagent in the session panel hover card — live and for old sessions.",
   "license": "MIT",
@@ -12,13 +12,13 @@
     "model",
     "provider"
   ],
-  "homepage": "https://github.com/mngerasimenko/dsh-subagent-model-badge#readme",
+  "homepage": "https://github.com/mngerasimenko/dsh-subagent-model-info#readme",
   "bugs": {
-    "url": "https://github.com/mngerasimenko/dsh-subagent-model-badge/issues"
+    "url": "https://github.com/mngerasimenko/dsh-subagent-model-info/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mngerasimenko/dsh-subagent-model-badge.git"
+    "url": "git+https://github.com/mngerasimenko/dsh-subagent-model-info.git"
   },
   "scripts": {
     "test": "node --check lib/index.js && node --check lib/history.js && node --check lib/client.js && node --test test/client.test.mjs test/desktop-route.test.js test/history-route.test.js"

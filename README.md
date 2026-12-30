@@ -1,4 +1,4 @@
-# dsh-subagent-model-badge
+# dsh-subagent-model-info
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plugin that shows the **Provider** and **Model** of a subagent as two extra lines in the native **Subagents hover card** of the session panel. Works for subagents running now and for older subagents from their own saved session history.
 
@@ -18,13 +18,13 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plug
 
 ```bash
 # straight from this repository
-dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-badge
+dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-info
 ```
 
 If the CLI is not installed globally:
 
 ```bash
-npx @deepseek-ai/dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-badge
+npx @deepseek-ai/dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-info
 ```
 
 Replace `<profile>` with the target profile name (for example `desktop` or `web`). Restart the Harness process if the plugin was not hot-loaded.
@@ -34,10 +34,10 @@ Replace `<profile>` with the target profile name (for example `desktop` or `web`
 Turn on **Plugins → Experimental plugins → Custom plugin indexes**, open **Discover**, choose **Add index source**, and enter:
 
 ```text
-https://mngerasimenko.github.io/dsh-subagent-model-badge/index.json
+https://mngerasimenko.github.io/dsh-subagent-model-info/index.json
 ```
 
-Pick **Subagent model badge** and install version 0.2.1. The index is served from GitHub Pages; it lists this plugin by its Git repository and pinned commit.
+Pick **Subagent model info** and install version 0.2.2. The index is served from GitHub Pages; it lists this plugin by its Git repository and pinned commit.
 
 ## Settings
 
@@ -70,4 +70,4 @@ MIT — see [LICENSE](LICENSE). Fork of [`AGSQ11/dsh-subagent-model-visibility`]
 
 ## По-русски
 
-Плагин для DSH Desktop `0.4.0-alpha.1`. В панели сессии откройте раздел «Субагенты» и наведите курсор на строку: в штатной подсказке отдельно показаны **Провайдер** и **Модель**, если оба значения известны. Для старых субагентов пара берётся из их собственных сохранённых ответов, не из истории родителя; данные доступны только авторизованному владельцу. Установка — командой `dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-badge` либо из индекса Discover: включите **Plugins → Experimental plugins → Custom plugin indexes**, в **Discover** нажмите **Add index source** и укажите `https://mngerasimenko.github.io/dsh-subagent-model-badge/index.json`.
+Плагин для DSH Desktop `0.4.0-alpha.1`. В панели сессии откройте раздел «Субагенты» и наведите курсор на строку: в штатной подсказке отдельно показаны **Провайдер** и **Модель**, если оба значения известны. Для старых субагентов пара берётся из их собственных сохранённых ответов, не из истории родителя; данные доступны только авторизованному владельцу. Установка — командой `dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-info` либо из индекса Discover: включите **Plugins → Experimental plugins → Custom plugin indexes**, в **Discover** нажмите **Add index source** и укажите `https://mngerasimenko.github.io/dsh-subagent-model-info/index.json`.

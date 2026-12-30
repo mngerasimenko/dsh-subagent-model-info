@@ -2,6 +2,11 @@
 
 Versions up to 0.1.3 come from the upstream project [`AGSQ11/dsh-subagent-model-visibility`](https://github.com/AGSQ11/dsh-subagent-model-visibility).
 
+## [0.2.2] - 2026-12-30
+
+### Changed
+- Rename the package to `dsh-subagent-model-info` and the GitHub repository to `mngerasimenko/dsh-subagent-model-info`; the npm name `dsh-subagent-model-badge` is taken by an unrelated package.
+
 ## [0.2.1] - 2026-12-30
 
 ### Fixed
