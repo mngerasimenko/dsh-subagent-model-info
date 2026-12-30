@@ -28,11 +28,9 @@
       "versions": [
         {
           "version": "0.2.2",
-          "publishTimestamp": 1798616361,
+          "publishTimestamp": 1798618308,
           "source": {
-            "type": "git",
-            "url": "https://github.com/mngerasimenko/dsh-subagent-model-info",
-            "commit": "79b5e0f170210050060006a3e5ea97345c5e0026"
+            "type": "npm"
           },
           "engines": {
             "dsh": "^0.4.0-alpha.1"

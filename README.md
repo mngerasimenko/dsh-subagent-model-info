@@ -17,13 +17,18 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plug
 ## Install
 
 ```bash
-# straight from this repository
+# from npm
+dsh plugin --profile <profile> add dsh-subagent-model-info
+
+# or straight from this repository
 dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-info
 ```
 
 If the CLI is not installed globally:
 
 ```bash
+npx @deepseek-ai/dsh plugin --profile <profile> add dsh-subagent-model-info
+# or:
 npx @deepseek-ai/dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-info
 ```
 
@@ -37,7 +42,7 @@ Turn on **Plugins → Experimental plugins → Custom plugin indexes**, open **D
 https://mngerasimenko.github.io/dsh-subagent-model-info/index.json
 ```
 
-Pick **Subagent model info** and install version 0.2.2. The index is served from GitHub Pages; it lists this plugin by its Git repository and pinned commit.
+Pick **Subagent model info** and install version 0.2.2. The index is served from GitHub Pages; it lists the plugin by its npm package name.
 
 ## Settings
 
@@ -70,4 +75,4 @@ MIT — see [LICENSE](LICENSE). Fork of [`AGSQ11/dsh-subagent-model-visibility`]
 
 ## По-русски
 
-Плагин для DSH Desktop `0.4.0-alpha.1`. В панели сессии откройте раздел «Субагенты» и наведите курсор на строку: в штатной подсказке отдельно показаны **Провайдер** и **Модель**, если оба значения известны. Для старых субагентов пара берётся из их собственных сохранённых ответов, не из истории родителя; данные доступны только авторизованному владельцу. Установка — командой `dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-info` либо из индекса Discover: включите **Plugins → Experimental plugins → Custom plugin indexes**, в **Discover** нажмите **Add index source** и укажите `https://mngerasimenko.github.io/dsh-subagent-model-info/index.json`.
+Плагин для DSH Desktop `0.4.0-alpha.1`. В панели сессии откройте раздел «Субагенты» и наведите курсор на строку: в штатной подсказке отдельно показаны **Провайдер** и **Модель**, если оба значения известны. Для старых субагентов пара берётся из их собственных сохранённых ответов, не из истории родителя; данные доступны только авторизованному владельцу. Установка — командой `dsh plugin --profile <profile> add dsh-subagent-model-info` (или `github:mngerasimenko/dsh-subagent-model-info`) либо из индекса Discover: включите **Plugins → Experimental plugins → Custom plugin indexes**, в **Discover** нажмите **Add index source** и укажите `https://mngerasimenko.github.io/dsh-subagent-model-info/index.json`.
