@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Modellinfo des Unteragenten",
+    "description": "Zeigt Anbieter und Modell jedes DeepSeek-Harness-Unteragenten in der nativen Hover-Karte „Unteragenten“ — für laufende Unteragenten und aus dem gespeicherten Sitzungsverlauf."
+  }
+}

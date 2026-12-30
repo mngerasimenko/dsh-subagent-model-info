@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Informations sur le modèle du sous-agent",
+    "description": "Affiche le fournisseur et le modèle de chaque sous-agent DeepSeek Harness dans la carte au survol native « Sous-agents » — pour les sous-agents en cours et depuis l'historique des sessions enregistrées."
+  }
+}

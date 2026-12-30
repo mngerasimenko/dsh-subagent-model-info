@@ -490,17 +490,36 @@ test('apply registers the keyed subagents slot without DOM, fetch or polling', (
   }
 })
 
-test('registers both badge label dictionaries through the client locale service', () => {
+test('registers badge label dictionaries for every DSH UI language through the client locale service', () => {
   const locale = makeLocale()
   const fake = makeContext(locale)
   apply(fake.ctx)
   assert.deepEqual(locale.registered, [{
     ns: NS,
     dicts: {
-      ru: { provider: 'Провайдер', model: 'Модель' },
+      zh: { provider: '提供方', model: '模型' },
       en: { provider: 'Provider', model: 'Model' },
+      ja: { provider: 'プロバイダー', model: 'モデル' },
+      es: { provider: 'Proveedor', model: 'Modelo' },
+      fr: { provider: 'Fournisseur', model: 'Modèle' },
+      de: { provider: 'Anbieter', model: 'Modell' },
+      ru: { provider: 'Провайдер', model: 'Модель' },
+      pt: { provider: 'Provedor', model: 'Modelo' },
     },
   }])
+})
+
+test('renders English badge labels when the active locale resolves to English', async () => {
+  const h = badgeHarness({ locale: makeLocale({ provider: 'Provider', model: 'Model' }) })
+  const dummy = h.client.subscribe(() => {})
+  await h.http.settleState({ child: observed('live', 'live-model') })
+  dummy()
+  try {
+    const mount = h.mount('child')
+    assert.deepEqual(renderedLines(mount.tree), ['Provider: live', 'Model: live-model'])
+  } finally {
+    h.client.dispose()
+  }
 })
 
 test('renders two separately localized lines for a live pair and skips history', async () => {

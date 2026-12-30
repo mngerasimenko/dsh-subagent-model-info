@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Información del modelo del subagente",
+    "description": "Muestra el proveedor y el modelo de cada subagente de DeepSeek Harness en la tarjeta al pasar el cursor nativa de Subagentes — para subagentes activos y desde el historial de sesiones guardadas."
+  }
+}

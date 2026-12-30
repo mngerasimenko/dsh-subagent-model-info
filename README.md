@@ -9,6 +9,7 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plug
 - **Historical**: when no live observation is in memory, the plugin looks for a complete pair in the child's own saved response metadata (`assistant/message` -> `source.kind = 'model'`), never in the parent's inherited events. If no pair exists, the native hover card stays unchanged.
 - Agent names, buttons, routing, tool results and prompts are untouched. DOM decorators from the upstream plugin were replaced by the public session-panel slot.
 - Data is available only to the authenticated owner. Prompt and response text, as well as API keys, are never sent to the hover card.
+- The two hover-card labels and the plugin's title and description follow the active DSH UI language: zh, en, ja, es, fr, de, ru, pt.
 
 ## Requirements
 
@@ -42,7 +43,7 @@ Turn on **Plugins → Experimental plugins → Custom plugin indexes**, open **D
 https://mngerasimenko.github.io/dsh-subagent-model-info/index.json
 ```
 
-Pick **Subagent model info** and install version 0.2.2. The index is served from GitHub Pages; it lists the plugin by its npm package name.
+Pick **Subagent model info** and install version 0.2.3. The index is served from GitHub Pages; it lists the plugin by its npm package name.
 
 ## Settings
 
@@ -75,4 +76,4 @@ MIT — see [LICENSE](LICENSE). Fork of [`AGSQ11/dsh-subagent-model-visibility`]
 
 ## По-русски
 
-Плагин для DSH Desktop `0.4.0-alpha.1`. В панели сессии откройте раздел «Субагенты» и наведите курсор на строку: в штатной подсказке отдельно показаны **Провайдер** и **Модель**, если оба значения известны. Для старых субагентов пара берётся из их собственных сохранённых ответов, не из истории родителя; данные доступны только авторизованному владельцу. Установка — командой `dsh plugin --profile <profile> add dsh-subagent-model-info` (или `github:mngerasimenko/dsh-subagent-model-info`) либо из индекса Discover: включите **Plugins → Experimental plugins → Custom plugin indexes**, в **Discover** нажмите **Add index source** и укажите `https://mngerasimenko.github.io/dsh-subagent-model-info/index.json`.
+Плагин для DSH Desktop `0.4.0-alpha.1`. В панели сессии откройте раздел «Субагенты» и наведите курсор на строку: в штатной подсказке отдельно показаны **Провайдер** и **Модель**, если оба значения известны. Для старых субагентов пара берётся из их собственных сохранённых ответов, не из истории родителя; данные доступны только авторизованному владельцу. Подписи полей и карточка плагина следуют языку интерфейса DSH (ru, en, zh, ja, es, fr, de, pt). Установка — командой `dsh plugin --profile <profile> add dsh-subagent-model-info` (или `github:mngerasimenko/dsh-subagent-model-info`) либо из индекса Discover: включите **Plugins → Experimental plugins → Custom plugin indexes**, в **Discover** нажмите **Add index source** и укажите `https://mngerasimenko.github.io/dsh-subagent-model-info/index.json`.

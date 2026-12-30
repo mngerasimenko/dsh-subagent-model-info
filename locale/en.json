@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Subagent model info",
+    "description": "Shows the provider and model of each DeepSeek Harness subagent in the native Subagents hover card — for live subagents and from saved session history."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Informações do modelo do subagente",
+    "description": "Mostra o provedor e o modelo de cada subagente do DeepSeek Harness no cartão de foco nativo «Subagentes» — para subagentes ativos e do histórico de sessões salvas."
+  }
+}
