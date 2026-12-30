@@ -1,0 +1,63 @@
+# dsh-subagent-model-badge
+
+A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plugin that shows the **Provider** and **Model** of a subagent as two extra lines in the native **Subagents hover card** of the session panel. Works for subagents running now and for older subagents from their own saved session history.
+
+## Features
+
+- Open the **Subagents** section of the session panel and hover a subagent row. The native hover card gets two separate lines — Provider and Model — when both values are known for that subagent.
+- **Live**: the last observed provider/model route of a model request from the child session. An observation appears after the first finished request attempt in a subagent loop (`agent/request-finish`); service requests such as title generation are ignored. The hover card updates on the next poll.
+- **Historical**: when no live observation is in memory, the plugin looks for a complete pair in the child's own saved response metadata (`assistant/message` -> `source.kind = 'model'`), never in the parent's inherited events. If no pair exists, the native hover card stays unchanged.
+- Agent names, buttons, routing, tool results and prompts are untouched. DOM decorators from the upstream plugin were replaced by the public session-panel slot.
+- Data is available only to the authenticated owner. Prompt and response text, as well as API keys, are never sent to the hover card.
+
+## Requirements
+
+- DSH Desktop `0.4.0-alpha.1` (`engines.dsh: ^0.4.0-alpha.1`). The plugin uses public DSH contracts (`sessionPersistence`, the `conversation.session.panel.activity.item.details` slot, and the `agent/request-finish` event).
+
+## Install
+
+```bash
+# straight from this repository
+dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-badge
+```
+
+If the CLI is not installed globally:
+
+```bash
+npx @deepseek-ai/dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-badge
+```
+
+Replace `<profile>` with the target profile name (for example `desktop` or `web`). Restart the Harness process if the plugin was not hot-loaded.
+
+## Settings
+
+The config row `subagent-model-visibility` accepts:
+
+| Option | Default | Meaning |
+|---|---|---|
+| `retentionMs` | `86400000` | How long live observations are kept, ms. |
+| `maxEntries` | `1000` | Maximum number of live observations. |
+| `uiRefreshMs` | `1000` | Poll interval of an open hover card, ms. |
+
+See `cordis.patch.yml` for the bundled defaults.
+
+## Data sources in detail
+
+- The badge shows the latest observed route of a model request from the child session. It is not the value from settings, and it is not a confirmation that the provider received the request or answered successfully.
+- The historical lookup opens one persisted session (`sessionPersistence.open(id, 'read')`), reads only the child's own events starting at `inheritedEventCount`, and closes the handle in `finally`. Reading is bounded by timeout, byte/event budget and concurrency; repeated opens are cached for a short TTL. No message text is returned.
+- Host routes: `GET /api/subagent-model-visibility/v1/state` and `GET /api/subagent-model-visibility/v1/history?childId=<id>`. Both require an authenticated owner; the history route responds `{ "ok": true, "current": { "provider": "...", "model": "..." } }` or `current: null`.
+
+## Development
+
+```bash
+node --check lib/index.js && node --check lib/history.js && node --check lib/client.js
+node --test test/client.test.mjs test/desktop-route.test.js test/history-route.test.js
+```
+
+## Credits and license
+
+MIT — see [LICENSE](LICENSE). Fork of [`AGSQ11/dsh-subagent-model-visibility`](https://github.com/AGSQ11/dsh-subagent-model-visibility) 0.1.3 (MIT). Upstream model-request observation is preserved; DOM decorators were replaced by the public session-panel slot.
+
+## По-русски
+
+Плагин для DSH Desktop `0.4.0-alpha.1`. В панели сессии откройте раздел «Субагенты» и наведите курсор на строку: в штатной подсказке отдельно показаны **Провайдер** и **Модель**, если оба значения известны. Для старых субагентов пара берётся из их собственных сохранённых ответов, не из истории родителя; данные доступны только авторизованному владельцу. Установка — той же командой `dsh plugin --profile <profile> add github:mngerasimenko/dsh-subagent-model-badge`.

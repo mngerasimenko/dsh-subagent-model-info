@@ -1,0 +1,43 @@
+# Changelog
+
+Versions up to 0.1.3 come from the upstream project [`AGSQ11/dsh-subagent-model-visibility`](https://github.com/AGSQ11/dsh-subagent-model-visibility).
+
+## [0.2.0] - 2026-12-30
+
+### Added
+- Show provider and model for older subagents when their own saved responses identify both values.
+
+### Changed
+- Show provider and model on separate lines in the native Subagents hover card, without changing the agent name or replacing the row's controls.
+- Remove the old dropdown and tool-row DOM decoration.
+
+### Fixed
+- Allow the authenticated Desktop owner to load model observations through the Desktop proxy without relying on browser origin headers.
+
+## 0.1.3
+
+- Add `screens/slave-models.png` showing the native DSH subagent catalog with live `Slave:` model labels.
+- Reorganize README examples around the two operator-visible surfaces: native subagent dropdown and native tool-call row.
+
+## 0.1.2
+
+- Fix Firefox tab crash when opening the native subagent catalog.
+- Make catalog and tool-row DOM decoration idempotent: text/HTML is only written when the rendered value actually changes.
+- Coalesce MutationObserver work to at most one render per animation frame, preventing self-triggered mutation feedback loops.
+- Remove stale packaged-release install instructions; source-directory installation remains canonical.
+
+## 0.1.1
+
+- Show the actual current subagent model directly in DSH's native subagent header catalog as `Slave: <model>`.
+- Update catalog rows live when a subagent starts using a model or Phoenix changes its route.
+- Map rows by DSH catalog/session identity and catalog order rather than task-title text, so duplicate labels remain safe.
+- Preserve the existing tool-call model strip and route-history tooltip.
+
+## 0.1.0 - 2026-08-21
+
+- Initial release.
+- Correlates native DSH tool calls to `subagent/start` with `AsyncLocalStorage`.
+- Observes the actual child provider/model at `llm/stream`, after route selection/failover.
+- Tracks route changes and repeated model requests per subagent.
+- Decorates native `[data-chat-call-id]` rows live without altering tool results or prompts.
+- Explicitly avoids guessing the model for opaque remote subagent transports.

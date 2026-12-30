@@ -1,0 +1,54 @@
+{
+  "name": "dsh-subagent-model-badge",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Show the provider and model of each DeepSeek Harness subagent in the session panel hover card — live and for old sessions.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "subagent",
+    "model",
+    "provider"
+  ],
+  "homepage": "https://github.com/mngerasimenko/dsh-subagent-model-badge#readme",
+  "bugs": {
+    "url": "https://github.com/mngerasimenko/dsh-subagent-model-badge/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mngerasimenko/dsh-subagent-model-badge.git"
+  },
+  "scripts": {
+    "test": "node --check lib/index.js && node --check lib/history.js && node --check lib/client.js && node --test test/client.test.mjs test/desktop-route.test.js test/history-route.test.js"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-session-panel"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-alpha.1"
+  }
+}
