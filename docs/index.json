@@ -10,10 +10,10 @@
   },
   "plugins": [
     {
-      "name": "dsh-subagent-model-badge",
+      "name": "dsh-subagent-model-info",
       "title": {
-        "en": "Subagent model badge",
-        "ru": "Бейдж модели субагента"
+        "en": "Subagent model info",
+        "ru": "Информация о модели субагента"
       },
       "description": {
         "en": "Shows the provider and model of each DeepSeek Harness subagent in the native Subagents hover card — for live subagents and from saved session history.",
@@ -21,18 +21,18 @@
       },
       "icon": "icon.svg",
       "author": "mngerasimenko",
-      "homepage": "https://github.com/mngerasimenko/dsh-subagent-model-badge#readme",
+      "homepage": "https://github.com/mngerasimenko/dsh-subagent-model-info#readme",
       "repository": {
-        "url": "https://github.com/mngerasimenko/dsh-subagent-model-badge"
+        "url": "https://github.com/mngerasimenko/dsh-subagent-model-info"
       },
       "versions": [
         {
-          "version": "0.2.1",
-          "publishTimestamp": 1798613929,
+          "version": "0.2.2",
+          "publishTimestamp": 1798616361,
           "source": {
             "type": "git",
-            "url": "https://github.com/mngerasimenko/dsh-subagent-model-badge",
-            "commit": "c072b8a169146330fd72a165aec97efe7d71b012"
+            "url": "https://github.com/mngerasimenko/dsh-subagent-model-info",
+            "commit": "79b5e0f170210050060006a3e5ea97345c5e0026"
           },
           "engines": {
             "dsh": "^0.4.0-alpha.1"
