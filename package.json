@@ -1,6 +1,6 @@
 {
   "name": "dsh-subagent-model-badge",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Show the provider and model of each DeepSeek Harness subagent in the session panel hover card — live and for old sessions.",
   "license": "MIT",

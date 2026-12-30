@@ -2,6 +2,11 @@
 
 Versions up to 0.1.3 come from the upstream project [`AGSQ11/dsh-subagent-model-visibility`](https://github.com/AGSQ11/dsh-subagent-model-visibility).
 
+## [0.2.1] - 2026-12-30
+
+### Fixed
+- Keep the history lookup timeout timer referenced so the lookup stays alive on Node 22 (the Node 22 CI run cancelled tests 52–57 because the unref'd timer let the event loop drain).
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
