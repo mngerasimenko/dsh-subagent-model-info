@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "子代理模型信息",
-    "description": "在原生子代理悬停卡片中显示每个 DeepSeek Harness 子代理的提供方和模型——包括实时子代理和已保存的会话历史。"
+    "title": "子智能体模型信息",
+    "description": "在原生子智能体悬停卡片中显示每个 DeepSeek Harness 子智能体的提供方和模型——包括实时子智能体和已保存的会话历史。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }

@@ -6,6 +6,7 @@ Versions up to 0.1.3 come from the upstream project [`AGSQ11/dsh-subagent-model-
 
 ### Added
 - Localize the hover-card labels and the plugin's display metadata for every DSH UI language: zh, en, ja, es, fr, de, ru, pt.
+- Add Chinese and Russian detail documents for the plugin page.
 
 ## [0.2.2] - 2026-12-30
 

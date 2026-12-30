@@ -33,6 +33,7 @@
   "files": [
     "lib",
     "locale/*.json",
+    "docs",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"

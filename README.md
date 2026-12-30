@@ -1,5 +1,7 @@
 # dsh-subagent-model-info
 
+English · [中文](docs/DETAIL.zh.md) · [Русский](docs/DETAIL.ru.md)
+
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH) plugin that shows the **Provider** and **Model** of a subagent as two extra lines in the native **Subagents hover card** of the session panel. Works for subagents running now and for older subagents from their own saved session history.
 
 ## Features

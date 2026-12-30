@@ -24,22 +24,22 @@
     {
       "name": "dsh-subagent-model-info",
       "title": {
-        "zh": "子代理模型信息",
+        "zh": "子智能体模型信息",
         "en": "Subagent model info",
         "ja": "サブエージェントのモデル情報",
         "es": "Información del modelo del subagente",
         "fr": "Informations sur le modèle du sous-agent",
-        "de": "Modellinfo des Unteragenten",
+        "de": "Modellinfo des Subagenten",
         "ru": "Информация о модели субагента",
         "pt": "Informações do modelo do subagente"
       },
       "description": {
-        "zh": "在原生子代理悬停卡片中显示每个 DeepSeek Harness 子代理的提供方和模型——包括实时子代理和已保存的会话历史。",
+        "zh": "在原生子智能体悬停卡片中显示每个 DeepSeek Harness 子智能体的提供方和模型——包括实时子智能体和已保存的会话历史。",
         "en": "Shows the provider and model of each DeepSeek Harness subagent in the native Subagents hover card — for live subagents and from saved session history.",
         "ja": "ネイティブの「サブエージェント」ホバーカードに、各 DeepSeek Harness サブエージェントのプロバイダーとモデルを表示します — 実行中のサブエージェントと保存されたセッション履歴の両方に対応。",
         "es": "Muestra el proveedor y el modelo de cada subagente de DeepSeek Harness en la tarjeta al pasar el cursor nativa de Subagentes — para subagentes activos y desde el historial de sesiones guardadas.",
         "fr": "Affiche le fournisseur et le modèle de chaque sous-agent DeepSeek Harness dans la carte au survol native « Sous-agents » — pour les sous-agents en cours et depuis l'historique des sessions enregistrées.",
-        "de": "Zeigt Anbieter und Modell jedes DeepSeek-Harness-Unteragenten in der nativen Hover-Karte „Unteragenten“ — für laufende Unteragenten und aus dem gespeicherten Sitzungsverlauf.",
+        "de": "Zeigt Anbieter und Modell jedes DeepSeek-Harness-Subagenten in der nativen Hover-Karte „Subagenten“ — für laufende Subagenten und aus dem gespeicherten Sitzungsverlauf.",
         "ru": "Показывает провайдера и модель каждого субагента DeepSeek Harness в штатной подсказке «Субагенты» — вживую и по сохранённой истории сессии.",
         "pt": "Mostra o provedor e o modelo de cada subagente do DeepSeek Harness no cartão de foco nativo «Subagentes» — para subagentes ativos e do histórico de sessões salvas."
       },
