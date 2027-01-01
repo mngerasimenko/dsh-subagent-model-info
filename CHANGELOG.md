@@ -2,6 +2,12 @@
 
 Versions up to 0.1.3 come from the upstream project [`AGSQ11/dsh-subagent-model-visibility`](https://github.com/AGSQ11/dsh-subagent-model-visibility).
 
+## [0.2.4] - 2027-01-01
+
+### Added
+- Show a subagent's own configured route before it answers: the hover card falls back to the child session's own record (`model/selection` in current logs, `agentProvider`/`agentModel` of the creation descriptor in older ones) instead of leaving a still-running row empty.
+- Take the newest own route in the child's log: a selection written after the last answer is the route the child is configured with now, while an answer newer than a selection still wins; a descriptor written by the child's own subagent is never taken as this child's route, and a partial tail chunk no longer speaks for the creation record.
+
 ## [0.2.3] - 2026-12-30
 
 ### Added

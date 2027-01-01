@@ -181,6 +181,177 @@ test('owner history returns the latest complete own model pair and nothing else'
   assert.equal(response.rawBody.includes('cfg-provider'), false)
 })
 
+/* The route a child Session was created with is written before its first
+ * request, so a row that is still waiting for an answer has something to show:
+ * `model/selection` in current logs, the creation descriptor in older ones. */
+function descriptor(seq, data) {
+  return event(seq, 'subagent/descriptor', { version: 3, mode: 'continuable', provider: 'spawn', label: 'work', ...data })
+}
+
+function selection(seq, provider, model) {
+  return event(seq, 'model/selection', { provider, model, reasoningEffort: 'high' })
+}
+
+test('a child that has not answered yet reports the route it was created with', async () => {
+  const events = [
+    descriptor(0, {}),
+    selection(1, 'plusvibeapi', 'deepseek-v4.1-flash-1017'),
+    event(2, 'turn/start', { turn: 1 }),
+    event(3, 'step/start', { turn: 1, step: 1 }),
+  ]
+  const persistence = fakePersistence({ events })
+  const response = await invoke(mount({}, persistence), { peer: owner, url: `${HISTORY}?childId=child-1` })
+
+  assert.equal(response.status, 200)
+  assert.deepEqual(response.body.current, { provider: 'plusvibeapi', model: 'deepseek-v4.1-flash-1017' })
+  assert.equal(response.rawBody.includes('work'), false)
+  assert.equal(response.rawBody.includes('high'), false)
+})
+
+test('an older child reports the route its creation descriptor recorded', async () => {
+  const events = [
+    descriptor(0, { agentProvider: 'zai-coding-cn', agentModel: 'glm-5.3-flash', agentReasoningEffort: 'high' }),
+    event(1, 'turn/start', { turn: 1 }),
+  ]
+  const response = await invoke(mount({}, fakePersistence({ events })), { peer: owner, url: `${HISTORY}?childId=child-1` })
+  assert.deepEqual(response.body.current, { provider: 'zai-coding-cn', model: 'glm-5.3-flash' })
+})
+
+test('a descriptor without a complete agent pair is not a route', async () => {
+  const withoutAgentPair = [
+    descriptor(0, {}),
+    event(1, 'turn/start', { turn: 1 }),
+  ]
+  const transportOnly = [
+    descriptor(0, { agentProvider: 'zai-coding-cn' }),
+    event(1, 'turn/start', { turn: 1 }),
+  ]
+  const partialSelection = [
+    descriptor(0, {}),
+    selection(1, 'plusvibeapi', ''),
+    event(2, 'turn/start', { turn: 1 }),
+  ]
+  for (const events of [withoutAgentPair, transportOnly, partialSelection]) {
+    const response = await invoke(mount({}, fakePersistence({ events })), {
+      peer: owner,
+      url: `${HISTORY}?childId=child-1`,
+    })
+    assert.equal(response.body.current, null)
+    assert.equal(response.rawBody.includes('spawn'), false)
+  }
+})
+
+test('an answered child still reports its answer, not the earlier creation route', async () => {
+  const events = [
+    descriptor(0, {}),
+    selection(1, 'p1', 'm1'),
+    event(2, 'turn/start', { turn: 1 }),
+    assistant(5, { kind: 'model', provider: 'p2', model: 'm2' }),
+  ]
+  const response = await invoke(mount({}, fakePersistence({ events })), { peer: owner, url: `${HISTORY}?childId=child-1` })
+  assert.deepEqual(response.body.current, { provider: 'p2', model: 'm2' })
+})
+
+test('a newest selection without a complete pair fails closed instead of reporting an older one', async () => {
+  const events = [
+    descriptor(0, {}),
+    selection(1, 'p1', 'm1'),
+    selection(6, 'p2', ''),
+  ]
+  const response = await invoke(mount({}, fakePersistence({ events })), { peer: owner, url: `${HISTORY}?childId=child-1` })
+
+  assert.equal(response.body.current, null)
+  assert.equal(response.rawBody.includes('m1'), false)
+})
+
+test('the newest own route wins, whether it is an answer or a selection', async () => {
+  const selectionThenAnswer = [
+    descriptor(0, {}),
+    selection(1, 'p1', 'm1'),
+    event(2, 'turn/start', { turn: 1 }),
+    assistant(5, { kind: 'model', provider: 'p2', model: 'm2' }),
+  ]
+  const answered = await invoke(mount({}, fakePersistence({ events: selectionThenAnswer })), {
+    peer: owner,
+    url: `${HISTORY}?childId=child-1`,
+  })
+  assert.deepEqual(answered.body.current, { provider: 'p2', model: 'm2' })
+
+  const answerThenSelection = [
+    descriptor(0, {}),
+    event(1, 'turn/start', { turn: 1 }),
+    assistant(3, { kind: 'model', provider: 'p1', model: 'm1' }),
+    selection(7, 'p2', 'm2'),
+  ]
+  const reselected = await invoke(mount({}, fakePersistence({ events: answerThenSelection })), {
+    peer: owner,
+    url: `${HISTORY}?childId=child-1`,
+  })
+  assert.deepEqual(reselected.body.current, { provider: 'p2', model: 'm2' })
+})
+
+test('a later selection before any answer outranks the creation one', async () => {
+  const events = [
+    descriptor(0, {}),
+    selection(1, 'p1', 'm1'),
+    event(2, 'turn/start', { turn: 1 }),
+    selection(6, 'p2', 'm2'),
+  ]
+  const response = await invoke(mount({}, fakePersistence({ events })), { peer: owner, url: `${HISTORY}?childId=child-1` })
+
+  assert.deepEqual(response.body.current, { provider: 'p2', model: 'm2' })
+})
+
+test('a descriptor written later belongs to another Session and is not this child route', async () => {
+  const events = [
+    descriptor(0, {}),
+    event(1, 'turn/start', { turn: 1 }),
+    descriptor(5, { agentProvider: 'grandchild-provider', agentModel: 'grandchild-model' }),
+  ]
+  const response = await invoke(mount({}, fakePersistence({ events })), { peer: owner, url: `${HISTORY}?childId=child-1` })
+  assert.equal(response.body.current, null)
+})
+
+test('a descriptor in a partial tail window is never taken as this child creation record', async () => {
+  const padding = Array.from({ length: 60 }, (_, index) => event(2 + index, 'tool/result', { callId: `call-${index}` }))
+  const foreign = descriptor(62, { agentProvider: 'grandchild-provider', agentModel: 'grandchild-model' })
+  const events = [descriptor(0, {}), event(1, 'turn/start', { turn: 1 }), ...padding, foreign]
+  const persistence = fakePersistence({ events, eventCount: events.length })
+  const route = mount({ historyChunkEvents: 50, historyMaxChunks: 3 }, persistence)
+
+  const response = await invoke(route, { peer: owner, url: `${HISTORY}?childId=child-1` })
+
+  assert.equal(response.body.current, null)
+  assert.equal(persistence.calls.read[0].offset, events.length - 50, 'the tail chunk does not reach the child start')
+})
+
+test('a tagged marker in a newer tail chunk stops the walk instead of reading the parent prefix', async () => {
+  const events = [
+    selection(0, 'parent-provider', 'parent-model'),
+    event(1, 'session/end-seed', { inherited: true }),
+    event(2, 'turn/start', { turn: 1 }),
+  ]
+  const persistence = fakePersistence({ events, eventCount: 3 })
+  const route = mount({ historyChunkEvents: 2, historyMaxChunks: 3 }, persistence)
+
+  const response = await invoke(route, { peer: owner, url: `${HISTORY}?childId=child-1` })
+
+  assert.equal(response.body.current, null)
+  assert.equal(persistence.calls.read.length, 1, 'the older chunk with the parent route is never read')
+  assert.equal(response.rawBody.includes('parent-model'), false)
+})
+
+test('a creation descriptor is used when the tail window starts at the child own first event', async () => {
+  const events = Array.from({ length: 20 }, (_, seq) => event(seq, 'tool/result', { callId: `call-${seq}` }))
+  events[0] = descriptor(0, { agentProvider: 'zai-coding-cn', agentModel: 'glm-5.3-flash' })
+  const persistence = fakePersistence({ events, eventCount: events.length })
+  const route = mount({ historyChunkEvents: 50, historyMaxChunks: 3 }, persistence)
+
+  const response = await invoke(route, { peer: owner, url: `${HISTORY}?childId=child-1` })
+
+  assert.deepEqual(response.body.current, { provider: 'zai-coding-cn', model: 'glm-5.3-flash' })
+})
+
 test('a forked child without its own answer reports no pair and never reads the inherited prefix', async () => {
   const inherited = [
     assistant(0, { kind: 'model', provider: 'parent-provider', model: 'parent-model' }),
@@ -203,6 +374,25 @@ test('a forked child without its own answer reports no pair and never reads the 
   assert.equal(persistence.calls.read[0].offset >= 2, true, 'read starts at the inherited boundary')
   assert.equal(persistence.calls.close, 1)
   assert.equal(response.rawBody.includes('parent-model'), false)
+})
+
+test('a forked child reports its own creation route, never the inherited one', async () => {
+  const inherited = [
+    selection(0, 'parent-provider', 'parent-model'),
+    descriptor(1, { agentProvider: 'parent-provider', agentModel: 'parent-model' }),
+  ]
+  const own = [selection(2, 'own-provider', 'own-model'), event(3, 'turn/start', { turn: 1 })]
+  const persistence = fakePersistence({ events: [...inherited, ...own], inheritedEventCount: 2 })
+  const response = await invoke(mount({}, persistence), { peer: owner, url: `${HISTORY}?childId=child-1` })
+
+  assert.deepEqual(response.body.current, { provider: 'own-provider', model: 'own-model' })
+  assert.equal(response.rawBody.includes('parent-model'), false)
+
+  const withoutOwn = await invoke(mount({}, fakePersistence({ events: [...inherited, event(2, 'turn/start', { turn: 1 })], inheritedEventCount: 2 })), {
+    peer: owner,
+    url: `${HISTORY}?childId=child-1`,
+  })
+  assert.equal(withoutOwn.body.current, null, 'only the inherited prefix carries a route')
 })
 
 test('a tagged inherited seed marker cuts the parent prefix even when the handle reports no boundary', async () => {
