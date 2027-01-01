@@ -45,7 +45,7 @@ Turn on **Plugins → Experimental plugins → Custom plugin indexes**, open **D
 https://mngerasimenko.github.io/dsh-subagent-model-info/index.json
 ```
 
-Pick **Subagent model info** and install version 0.2.4. The index is served from GitHub Pages; it lists the plugin by its npm package name.
+Pick **Subagent model info** and install the latest version shown in Discover. The index is served from GitHub Pages; it lists the plugin by its npm package name.
 
 ## Settings
 
