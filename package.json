@@ -1,6 +1,6 @@
 {
   "name": "dsh-subagent-model-info",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "type": "module",
   "description": "Show the provider and model of each DeepSeek Harness subagent in the session panel hover card — live and for old sessions.",
   "license": "MIT",
